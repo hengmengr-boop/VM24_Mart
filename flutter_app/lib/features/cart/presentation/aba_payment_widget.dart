@@ -1,0 +1,292 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+import '../../../core/core.dart';
+
+class AbaPaymentWidget extends StatefulWidget {
+  const AbaPaymentWidget({
+    super.key,
+    required this.amount,
+    required this.shipping,
+    required this.customerName,
+    required this.email,
+    required this.phone,
+    required this.items,
+    required this.onSuccess,
+    required this.onFail,
+  });
+
+  final double amount;
+  final double shipping;
+  final String customerName;
+  final String email;
+  final String phone;
+  final List<Map<String, dynamic>> items;
+  final VoidCallback onSuccess;
+  final ValueChanged<String> onFail;
+
+  @override
+  State<AbaPaymentWidget> createState() => _AbaPaymentWidgetState();
+}
+
+class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
+  static const String realAbaUrl = 'https://pay.ababank.com/oRF8/fi1kjse3';
+  Timer? _timer;
+  Duration _remainingTime = const Duration(minutes: 5);
+  bool _isExpired = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _startTimer();
+  }
+
+  void _startTimer() {
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) return;
+      setState(() {
+        if (_remainingTime.inSeconds > 0) {
+          _remainingTime = _remainingTime - const Duration(seconds: 1);
+        } else {
+          _isExpired = true;
+          _timer?.cancel();
+        }
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  String _formatDuration(Duration d) {
+    final mins = d.inMinutes.remainder(60).toString().padLeft(2, '0');
+    final secs = d.inSeconds.remainder(60).toString().padLeft(2, '0');
+    return '$mins:$secs';
+  }
+
+  void _copyToClipboard(BuildContext context, String text, String label) {
+    Clipboard.setData(ClipboardData(text: text));
+    showSnack(context, '$label copied to clipboard!');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: const Color(0xFF39A85A).withValues(alpha: 0.3), width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF143D2B).withValues(alpha: 0.08),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Header banner with ABA branding
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: const BoxDecoration(
+              color: Color(0xFF143D2B),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Center(
+                    child: Text('ABA', style: TextStyle(color: Color(0xFF143D2B), fontWeight: FontWeight.w900, fontSize: 16)),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('ABA PayWay / KHQR', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                      SizedBox(height: 2),
+                      Text('Scan with ABA Mobile App', style: TextStyle(color: Colors.white70, fontSize: 11.5)),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF39A85A),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: const Text('KHQR', style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w900)),
+                ),
+              ],
+            ),
+          ),
+
+          // KHQR Card Body
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
+                // Merchant Name & Amount
+                const Text('HENGMENG RA', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: Color(0xFF1E2D24))),
+                const SizedBox(height: 4),
+                Text('VM24 Online Mart', style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+                const SizedBox(height: 16),
+
+                // KHQR Red Box with official QR image asset & fallback to QrImageView
+                Container(
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF9FAFB),
+                    borderRadius: BorderRadius.circular(22),
+                    border: Border.all(color: Colors.grey.shade200),
+                  ),
+                  child: Column(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE53935),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: const Text('KHQR', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15, letterSpacing: 2)),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        '\$${widget.amount.toStringAsFixed(2)}',
+                        style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 26, color: Color(0xFF143D2B)),
+                      ),
+                      const SizedBox(height: 14),
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: Colors.grey.shade300, width: 2),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.05),
+                              blurRadius: 10,
+                            ),
+                          ],
+                        ),
+                        child: Image.asset(
+                          'image/aba_qr.png',
+                          width: 160.0,
+                          height: 160.0,
+                          fit: BoxFit.contain,
+                          errorBuilder: (context, error, stackTrace) => QrImageView(
+                            data: realAbaUrl,
+                            version: QrVersions.auto,
+                            size: 160.0,
+                            backgroundColor: Colors.white,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(Icons.timer_outlined, size: 16, color: _isExpired ? Colors.red : Colors.orange.shade800),
+                          const SizedBox(width: 6),
+                          Text(
+                            _isExpired ? 'QR Code Expired' : 'Expires in: ${_formatDuration(_remainingTime)}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13,
+                              color: _isExpired ? Colors.red : Colors.orange.shade800,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 18),
+
+                // Copyable Account Numbers
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF4F7F6),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: Colors.grey.shade200),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          const CircleAvatar(radius: 12, backgroundColor: Colors.black, child: Text('៛', style: TextStyle(color: Colors.white, fontSize: 11))),
+                          const SizedBox(width: 10),
+                          const Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('KHR Account', style: TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.bold)),
+                              Text('012 657 386', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF143D2B))),
+                            ],
+                          ),
+                          const Spacer(),
+                          IconButton(
+                            icon: const Icon(Icons.copy_rounded, size: 18, color: Color(0xFF39A85A)),
+                            onPressed: () => _copyToClipboard(context, '012657386', 'KHR Account'),
+                            tooltip: 'Copy KHR',
+                          ),
+                        ],
+                      ),
+                      const Divider(height: 12),
+                      Row(
+                        children: [
+                          const CircleAvatar(radius: 12, backgroundColor: Colors.black, child: Text('\$', style: TextStyle(color: Colors.white, fontSize: 11))),
+                          const SizedBox(width: 10),
+                          const Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('USD Account', style: TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.bold)),
+                              Text('003 938 744', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF143D2B))),
+                            ],
+                          ),
+                          const Spacer(),
+                          IconButton(
+                            icon: const Icon(Icons.copy_rounded, size: 18, color: Color(0xFF39A85A)),
+                            onPressed: () => _copyToClipboard(context, '003938744', 'USD Account'),
+                            tooltip: 'Copy USD',
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+
+                // Confirm Payment Button
+                FilledButton.icon(
+                  onPressed: _isExpired ? null : widget.onSuccess,
+                  icon: const Icon(Icons.check_circle_rounded),
+                  label: Text(_isExpired ? 'QR Code Expired' : 'Confirm Payment · \$${widget.amount.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: _isExpired ? Colors.grey : const Color(0xFF143D2B),
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size.fromHeight(52),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

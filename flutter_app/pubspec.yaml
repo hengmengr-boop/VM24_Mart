@@ -1,0 +1,44 @@
+name: ecommerce_app
+description: Flutter e-commerce customer and admin app.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.7.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dio: ^5.11.1
+  equatable: ^3.0.0
+  flutter_bloc: ^9.1.1
+  flutter_secure_storage: ^11.2.0
+  image_picker: ^1.2.4
+  pdf: ^3.11.1
+  printing: ^5.13.2
+  url_launcher: ^6.3.1
+  qr_flutter: ^4.1.0
+  khqr_sdk: ^3.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "image/icons.jpg"
+  remove_alpha_ios: true
+  min_sdk_android: 21
+  web:
+    generate: true
+    image_path: "image/icons.jpg"
+    background_color: "#ffffff"
+    theme_color: "#143d2b"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - image/
