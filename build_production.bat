@@ -1,13 +1,13 @@
 @echo off
 echo ========================================================
-echo Building Ecommerce App for Vercel: https://my-app-24vm.vercel.app
+echo Building Ecommerce App for Vercel: https://vm-24-mart.vercel.app
 echo ========================================================
 
 cd flutter_app
 
 echo.
 echo [1/2] Building Flutter Web...
-call flutter build web --release --dart-define=API_URL=https://my-app-24vm.vercel.app/api/v1
+call flutter build web --release --dart-define=API_URL=https://vm-24-mart.vercel.app/api/v1
 if %ERRORLEVEL% NEQ 0 (
     echo Error building Flutter Web!
     exit /b %ERRORLEVEL%
@@ -15,7 +15,7 @@ if %ERRORLEVEL% NEQ 0 (
 
 echo.
 echo [2/2] Building Flutter Android APK...
-call flutter build apk --release --dart-define=API_URL=https://my-app-24vm.vercel.app/api/v1
+call flutter build apk --release --dart-define=API_URL=https://vm-24-mart.vercel.app/api/v1
 if %ERRORLEVEL% NEQ 0 (
     echo Error building Flutter APK!
     exit /b %ERRORLEVEL%
