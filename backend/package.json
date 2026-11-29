@@ -5,6 +5,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
+    "certs": "node src/scripts/generateCerts.js",
     "seed:admin": "node src/scripts/createAdmin.js",
     "seed:demo": "node src/scripts/seedDemo.js"
   },
@@ -26,6 +27,7 @@
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.4"
+    "nodemon": "^3.1.4",
+    "selfsigned": "^5.5.0"
   }
 }

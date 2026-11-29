@@ -3,9 +3,11 @@ import 'package:flutter/foundation.dart';
 /// Central place for environment configuration.
 ///
 /// Override at run time without touching code:
-///   flutter run --dart-define=API_URL=http://192.168.1.20:5000/api/v1
+///   flutter run --dart-define=API_URL=https://www.vm24onlinemart.com/api/v1
 class Env {
   Env._();
+
+  static const String _productionBaseUrl = 'https://www.vm24onlinemart.com/api/v1';
 
   static String get baseUrl {
     const override = String.fromEnvironment('API_URL');
@@ -18,16 +20,10 @@ class Env {
       return url;
     }
 
-    if (kIsWeb) return 'http://localhost:5000/api/v1';
-
-    // The Android emulator reaches your PC through 10.0.2.2 (not "localhost").
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      return 'http://10.0.2.2:5000/api/v1';
-    }
-    return 'http://localhost:5000/api/v1'; // iOS simulator / desktop
+    return _productionBaseUrl;
   }
 
-  /// Server origin without /api/v1, e.g. http://10.0.2.2:5000
+  /// Server origin without /api/v1, e.g. https://www.vm24onlinemart.com
   static String get origin {
     final u = Uri.parse(baseUrl);
     return '${u.scheme}://${u.authority}';

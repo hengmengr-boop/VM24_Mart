@@ -14,8 +14,8 @@ const isProd = process.env.NODE_ENV === 'production';
 const allowedOrigins = (process.env.CLIENT_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
 const localNetworkRx = /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$/;
 
-// cross-origin resource policy: lets Flutter Web (another origin) display /uploads images
-app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+// cross-origin resource policy & disable restrictive CSP for Flutter Web
+app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
     origin: (origin, cb) => {
@@ -46,6 +46,19 @@ app.use(
 );
 app.use('/api/v1', routes);
 app.use('/api/payments', require('./routes/paymentRoutes'));
+
+// Serve Flutter Web frontend if built
+const fs = require('fs');
+const flutterWebDir = path.join(__dirname, '../../flutter_app/build/web');
+if (fs.existsSync(flutterWebDir)) {
+  app.use(express.static(flutterWebDir));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads') || req.path.startsWith('/api-docs')) {
+      return next();
+    }
+    res.sendFile(path.join(flutterWebDir, 'index.html'));
+  });
+}
 
 app.use(notFound);
 app.use(errorHandler);

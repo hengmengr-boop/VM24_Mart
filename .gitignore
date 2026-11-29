@@ -1,6 +1,7 @@
 ﻿node_modules/
 .env
 backend/.env
+backend/certs/
 backend/node_modules/
 flutter_app/build/
 flutter_app/.dart_tool/
