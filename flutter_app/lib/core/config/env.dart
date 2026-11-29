@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 class Env {
   Env._();
 
-  static const String _productionBaseUrl = 'https://www.vm24onlinemart.com/api/v1';
+  static const String _productionBaseUrl = 'https://my-app-24vm.vercel.app/api/v1';
 
   static String get baseUrl {
     const override = String.fromEnvironment('API_URL');
