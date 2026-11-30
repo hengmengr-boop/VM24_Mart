@@ -7,8 +7,12 @@ const swaggerDocument = {
   },
   servers: [
     {
+      url: 'https://vm-24-mart.vercel.app/api/v1',
+      description: 'Production Server (Vercel)',
+    },
+    {
       url: 'http://localhost:5000/api/v1',
-      description: 'Local  Server',
+      description: 'Local Server',
     },
   ],
   components: {
