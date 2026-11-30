@@ -18,13 +18,7 @@ const localNetworkRx = /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\
 app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
-    origin: (origin, cb) => {
-      // no Origin header = mobile app / curl / Postman, or local development network
-      if (!isProd || !origin || allowedOrigins.includes(origin) || localNetworkRx.test(origin)) {
-        return cb(null, true);
-      }
-      return cb(null, false);
-    },
+    origin: true,
     credentials: true,
   })
 );
