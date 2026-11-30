@@ -35216,7 +35216,7 @@ if(p.length!==0&&!B.aXI.n(0,p))return'the Content-Type "'+q+'" is not a CORS-saf
 if(!B.aXJ.n(0,o.toLowerCase()))return'the request header "'+o+'" is not on the CORS safelist'}return null},
 bpe(a,b){if(b.length===0)return a
 return a+' If this is a cross-origin request, the browser may have blocked it because the request is not a CORS "simple request" ('+B.l.bf(b,"; ")+"). Verify that the server responds correctly to the CORS preflight (OPTIONS) request. See https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS#simple_requests"},
-b31(){var s="https://vm24-online-mart.com/api/v1",r=B.n.aL(s)
+b31(){var s="https://backend-ivory-gamma-32.vercel.app/api/v1",r=B.n.aL(s)
 if(B.n.i1(r,"/"))r=B.n.a9(r,0,r.length-1)
 return!B.n.i1(r,"/api/v1")?r+"/api/v1":r},
 bfH(a){var s
