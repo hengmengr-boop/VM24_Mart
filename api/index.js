@@ -1,5 +1,5 @@
-const app = require('./src/app');
-const connectDB = require('./src/config/db');
+const app = require('../backend/src/app');
+const connectDB = require('../backend/src/config/db');
 
 let isConnected = false;
 
