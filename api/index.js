@@ -1,5 +1,5 @@
-const app = require('../backend/src/app');
-const connectDB = require('../backend/src/config/db');
+const app = require('./src/app');
+const connectDB = require('./src/config/db');
 
 let isConnected = false;
 
@@ -9,7 +9,7 @@ module.exports = async (req, res) => {
       await connectDB();
       isConnected = true;
     } catch (err) {
-      console.error('Failed to connect to MongoDB on Vercel:', err);
+      console.error('MongoDB connection error on Vercel:', err);
     }
   }
   return app(req, res);
