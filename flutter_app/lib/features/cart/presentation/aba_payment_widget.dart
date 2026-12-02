@@ -51,9 +51,7 @@ class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
     try {
       final res = await _bakongKhqr.generateKhqrIndividual(
         bakongAccountId: "ra_hengmeng1@bkrt",
-        acquiringBank: "ABA Bank",
         merchantName: "Hengmeng Ra",
-        currency: KhqrCurrency.usd,
         amount: widget.amount,
       );
       if (mounted) {
