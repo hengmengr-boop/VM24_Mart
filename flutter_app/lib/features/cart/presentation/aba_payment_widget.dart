@@ -31,7 +31,7 @@ class AbaPaymentWidget extends StatefulWidget {
 }
 
 class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
-  static const String realAbaUrl = 'https://pay.ababank.com/oRF8/fi1kjse3';
+  String get realAbaUrl => 'https://pay.ababank.com/oRF8/tb1obu43?amount=${widget.amount.toStringAsFixed(2)}&currency=USD';
   Timer? _timer;
   Duration _remainingTime = const Duration(minutes: 5);
   bool _isExpired = false;
@@ -182,17 +182,11 @@ class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
                             ),
                           ],
                         ),
-                        child: Image.asset(
-                          'image/aba_qr.png',
-                          width: 160.0,
-                          height: 160.0,
-                          fit: BoxFit.contain,
-                          errorBuilder: (context, error, stackTrace) => QrImageView(
-                            data: realAbaUrl,
-                            version: QrVersions.auto,
-                            size: 160.0,
-                            backgroundColor: Colors.white,
-                          ),
+                        child: QrImageView(
+                          data: realAbaUrl,
+                          version: QrVersions.auto,
+                          size: 160.0,
+                          backgroundColor: Colors.white,
                         ),
                       ),
                       const SizedBox(height: 12),
