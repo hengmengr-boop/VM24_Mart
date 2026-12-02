@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:flutter_bakong_khqr/flutter_bakong_khqr.dart';
 import '../../../core/core.dart';
 
 class AbaPaymentWidget extends StatefulWidget {
@@ -31,6 +32,10 @@ class AbaPaymentWidget extends StatefulWidget {
 }
 
 class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
+  final _bakongKhqr = FlutterBakongKhqr();
+  String? _qrCode;
+  bool _isLoadingQr = true;
+
   String get realAbaUrl => 'https://pay.ababank.com/oRF8/tb1obu43?amount=${widget.amount.toStringAsFixed(2)}&currency=USD';
   Timer? _timer;
   Duration _remainingTime = const Duration(minutes: 5);
@@ -40,6 +45,31 @@ class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
   void initState() {
     super.initState();
     _startTimer();
+    _generateKhqr();
+  }
+
+  Future<void> _generateKhqr() async {
+    try {
+      final response = await _bakongKhqr.generateKhqrIndividual(
+        bakongAccountId: "ra_hengmeng1@bkrt",
+        acquiringBank: "ABA Bank",
+        merchantName: "Hengmeng Ra",
+        currency: KhqrCurrency.usd,
+        amount: widget.amount,
+      );
+      if (mounted) {
+        setState(() {
+          _qrCode = response.qrCode;
+          _isLoadingQr = false;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isLoadingQr = false;
+        });
+      }
+    }
   }
 
   void _startTimer() {
@@ -182,12 +212,18 @@ class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
                             ),
                           ],
                         ),
-                        child: QrImageView(
-                          data: realAbaUrl,
-                          version: QrVersions.auto,
-                          size: 160.0,
-                          backgroundColor: Colors.white,
-                        ),
+                        child: _isLoadingQr
+                            ? const SizedBox(
+                                width: 160,
+                                height: 160,
+                                child: Center(child: CircularProgressIndicator(color: Color(0xFF143D2B))),
+                              )
+                            : QrImageView(
+                                data: _qrCode ?? realAbaUrl,
+                                version: QrVersions.auto,
+                                size: 160.0,
+                                backgroundColor: Colors.white,
+                              ),
                       ),
                       const SizedBox(height: 12),
                       Row(

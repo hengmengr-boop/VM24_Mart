@@ -19,6 +19,7 @@ dependencies:
   url_launcher: ^6.3.1
   qr_flutter: ^4.1.0
   khqr_sdk: ^3.1.0
+  flutter_bakong_khqr: ^1.0.0
 
 dev_dependencies:
   flutter_test:
