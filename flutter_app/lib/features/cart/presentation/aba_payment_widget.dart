@@ -46,18 +46,19 @@ class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
     _generateKhqr();
   }
 
-  Future<void> _generateKhqr() async {
+  void _generateKhqr() {
     try {
-      final bakongKhqr = FlutterBakongKhqr();
-      final res = await bakongKhqr.generateKhqrIndividual(
+      final qrString = KhqrHelper.generateKhqrString(
         bakongAccountId: "ra_hengmeng1@bkrt",
-        acquiringBank: "ABA Bank",
-        merchantName: "Hengmeng Ra",
+        merchantName: "HENG MENG RA",
+        merchantCity: "Phnom Penh",
         amount: widget.amount,
+        currency: "USD",
       );
+      debugPrint("GENERATED KHQR STRING: $qrString");
       if (mounted) {
         setState(() {
-          _qrCode = res.qrCode;
+          _qrCode = qrString;
           _isLoading = false;
         });
       }
@@ -316,5 +317,67 @@ class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
         ],
       ),
     );
+  }
+}
+
+class KhqrHelper {
+  static String generateKhqrString({
+    required String bakongAccountId,
+    required String merchantName,
+    required String merchantCity,
+    required double amount,
+    required String currency, // 'USD' or 'KHR'
+  }) {
+    String formattedAmount;
+    String currencyCode;
+    if (currency.toUpperCase() == 'USD') {
+      formattedAmount = double.parse(amount.toStringAsFixed(2)).toStringAsFixed(2);
+      currencyCode = '840';
+    } else {
+      formattedAmount = amount.round().toString();
+      currencyCode = '116';
+    }
+
+    String tlv(String tag, String value) {
+      final lengthStr = value.length.toString().padLeft(2, '0');
+      return '$tag$lengthStr$value';
+    }
+
+    final sub00 = '0003ABA';
+    final sub01 = tlv('01', bakongAccountId);
+    final tag30Val = sub00 + sub01;
+    final tag30 = tlv('30', tag30Val);
+
+    final payloadWithoutCrc =
+        '000201' +
+        '010212' +
+        tag30 +
+        '52040000' +
+        '5303$currencyCode' +
+        tlv('54', formattedAmount) +
+        '5802KH' +
+        tlv('59', merchantName) +
+        tlv('60', merchantCity) +
+        '6304';
+
+    final crc = _calculateCrc16(payloadWithoutCrc);
+    return payloadWithoutCrc + crc;
+  }
+
+  static String _calculateCrc16(String data) {
+    int crc = 0xFFFF;
+    final bytes = data.codeUnits;
+    for (int byte in bytes) {
+      crc = crc ^ (byte << 8);
+      for (int i = 0; i < 8; i++) {
+        if ((crc & 0x8000) != 0) {
+          crc = (crc << 1) ^ 0x1021;
+        } else {
+          crc = crc << 1;
+        }
+        crc = crc & 0xFFFF;
+      }
+    }
+    return crc.toRadixString(16).toUpperCase().padLeft(4, '0');
   }
 }

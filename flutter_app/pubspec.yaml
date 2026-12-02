@@ -18,7 +18,7 @@ dependencies:
   printing: ^5.13.2
   url_launcher: ^6.3.1
   qr_flutter: ^4.1.0
-  khqr_sdk: ^3.1.0
+  khqr_sdk: ^3.0.0
   flutter_bakong_khqr: ^0.0.1+3
 
 dev_dependencies:
