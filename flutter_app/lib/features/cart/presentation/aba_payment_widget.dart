@@ -32,7 +32,6 @@ class AbaPaymentWidget extends StatefulWidget {
 }
 
 class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
-  final _bakongKhqr = FlutterBakongKhqr();
   String? _qrCode;
   bool _isLoading = true;
 
@@ -49,8 +48,10 @@ class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
 
   Future<void> _generateKhqr() async {
     try {
-      final res = await _bakongKhqr.generateKhqrIndividual(
+      final bakongKhqr = FlutterBakongKhqr();
+      final res = await bakongKhqr.generateKhqrIndividual(
         bakongAccountId: "ra_hengmeng1@bkrt",
+        acquiringBank: "ABA Bank",
         merchantName: "Hengmeng Ra",
         amount: widget.amount,
       );
