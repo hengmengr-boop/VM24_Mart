@@ -153,7 +153,7 @@ class AbaPaywayService {
     const expiresAt = new Date(Date.now() + lifetime * 60 * 1000);
 
     if (isMockMode) {
-      const mockQrString = `https://pay.ababank.com/khqr?tran=${tranId}&amount=${numericAmount}&currency=${normalizedCurrency}&merchant=MR%20KIMHAK%20LONG`;
+      const mockQrString = `https://pay.ababank.com/khqr?tran=${tranId}&amount=${numericAmount}&currency=${normalizedCurrency}&merchant=HENGMENG%20RA`;
       return {
         tranId,
         amount: numericAmount,
@@ -162,7 +162,7 @@ class AbaPaywayService {
         qrImage: '',
         deeplink: mockQrString,
         expiresAt,
-        rawResponse: { status: { code: '00', message: 'Success (Sandbox Mock - MR KIMHAK LONG)' } },
+        rawResponse: { status: { code: '00', message: 'Success (Sandbox Mock - HENGMENG RA)' } },
       };
     }
 
