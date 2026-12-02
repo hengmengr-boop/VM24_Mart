@@ -228,40 +228,40 @@ class _AbaPaymentWidgetState extends State<AbaPaymentWidget> {
                     children: [
                       Row(
                         children: [
-                          const CircleAvatar(radius: 12, backgroundColor: Colors.black, child: Text('៛', style: TextStyle(color: Colors.white, fontSize: 11))),
+                          const CircleAvatar(radius: 12, backgroundColor: Color(0xFF39A85A), child: Icon(Icons.qr_code, size: 14, color: Colors.white)),
                           const SizedBox(width: 10),
                           const Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('KHR Account', style: TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.bold)),
-                              Text('012 657 386', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF143D2B))),
+                              Text('Bakong ID', style: TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.bold)),
+                              Text('ra_hengmeng1@bkrt', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF143D2B))),
                             ],
                           ),
                           const Spacer(),
                           IconButton(
                             icon: const Icon(Icons.copy_rounded, size: 18, color: Color(0xFF39A85A)),
-                            onPressed: () => _copyToClipboard(context, '012657386', 'KHR Account'),
-                            tooltip: 'Copy KHR',
+                            onPressed: () => _copyToClipboard(context, 'ra_hengmeng1@bkrt', 'Bakong ID'),
+                            tooltip: 'Copy Bakong ID',
                           ),
                         ],
                       ),
                       const Divider(height: 12),
                       Row(
                         children: [
-                          const CircleAvatar(radius: 12, backgroundColor: Colors.black, child: Text('\$', style: TextStyle(color: Colors.white, fontSize: 11))),
+                          const CircleAvatar(radius: 12, backgroundColor: Colors.black, child: Text('៛', style: TextStyle(color: Colors.white, fontSize: 11))),
                           const SizedBox(width: 10),
                           const Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('USD Account', style: TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.bold)),
-                              Text('003 938 744', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF143D2B))),
+                              Text('KHR Account', style: TextStyle(fontSize: 10, color: Colors.grey, fontWeight: FontWeight.bold)),
+                              Text('071 217 9684', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Color(0xFF143D2B))),
                             ],
                           ),
                           const Spacer(),
                           IconButton(
                             icon: const Icon(Icons.copy_rounded, size: 18, color: Color(0xFF39A85A)),
-                            onPressed: () => _copyToClipboard(context, '003938744', 'USD Account'),
-                            tooltip: 'Copy USD',
+                            onPressed: () => _copyToClipboard(context, '0712179684', 'KHR Account'),
+                            tooltip: 'Copy KHR',
                           ),
                         ],
                       ),
